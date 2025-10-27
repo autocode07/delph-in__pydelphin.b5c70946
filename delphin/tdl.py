@@ -964,9 +964,7 @@ def _lex(stream):
 
 def _bounded(p1, p2, line, pos, line_no, lines):
     """Collect the contents of a bounded multiline string"""
-    substrings = []
     start_line_no = line_no
-    end = pos
     while not line.startswith(p2, end):
         if line[end] == '\\':
             end += 2
