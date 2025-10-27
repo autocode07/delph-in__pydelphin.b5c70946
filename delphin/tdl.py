@@ -98,25 +98,23 @@ class TypeTerm(Term, str):
     False
 
     """
+
     def __new__(cls, string, docstring=None):
         return str.__new__(cls, string)
 
     def __init__(self, string, docstring=None):
-        super(TypeTerm, self).__init__(docstring=docstring)
+        Term.__init__(self, docstring=docstring)
 
     def __repr__(self):
         return "<{} object ({}) at {}>".format(
-            type(self).__name__, self, id(self))
+            type(self).__name__, str(self), id(self))
 
     def __eq__(self, other):
-        if not isinstance(other, self.__class__):
-            return NotImplemented
-        return str.__eq__(self, other)
+        return (type(self) is type(other) and 
+                str.__eq__(self, other))
 
     def __ne__(self, other):
-        if not isinstance(other, self.__class__):
-            return NotImplemented
-        return str.__ne__(self, other)
+        return not self.__eq__(other)
 
 
 class TypeIdentifier(TypeTerm):
